@@ -1,0 +1,8 @@
+# Code owners are automatically requested for review when matching files change.
+# Replace the placeholder teams with real GitHub users or teams.
+
+* @OWNER/maintainers
+
+/docs/ @OWNER/docs
+/templates/ @OWNER/docs
+/.github/ @OWNER/platform

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/OWNER/REPOSITORY/discussions
+    about: Ask questions or discuss ideas before creating a tracked issue.
+  - name: Security report
+    url: https://github.com/OWNER/REPOSITORY/security/policy
+    about: Report security vulnerabilities through the private security channel.
