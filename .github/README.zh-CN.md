@@ -214,6 +214,73 @@ GitHub Actions workflow 位于：
 
 接入具体项目后，可以替换或扩展为真实的测试、构建、发布流程。
 
+### ci.yml 配置规则
+
+当前 workflow：
+
+```yaml
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+```
+
+含义：
+
+- `name`: Actions 页面中显示的 workflow 名称。
+- `on.pull_request`: 创建或更新 Pull Request 时触发。
+- `on.push.branches`: 推送到 `main` 或 `master` 时触发。
+- `permissions.contents: read`: 只授予读取仓库内容的权限，适合只做检查的 CI。
+
+当前 job：
+
+```yaml
+jobs:
+  repository-check:
+    name: Repository check
+    runs-on: ubuntu-latest
+```
+
+含义：
+
+- `repository-check`: job 的内部标识，建议使用小写和连字符。
+- `name`: GitHub 页面中显示的 job 名称。
+- `runs-on`: 运行环境。通用检查优先使用 `ubuntu-latest`。
+
+当前 steps：
+
+```yaml
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
+
+  - name: Check repository entrypoint
+    shell: bash
+    run: |
+      test -f README.md
+```
+
+含义：
+
+- `actions/checkout@v4`: 拉取仓库代码，后续步骤才能读取文件。
+- `shell: bash`: 使用 bash 执行检查命令。
+- `test -f README.md`: 检查仓库入口文件是否存在。
+
+扩展规则：
+
+- 增加检查时优先新增 step，不急着拆多个 workflow。
+- workflow 名称、job 名称和 step 名称应表达目的。
+- 权限保持最小化，只在确实需要时增加。
+- 业务项目接入后，可以加入测试、构建、发布步骤。
+- 依赖安装和构建命令应与具体技术栈一致，不放在通用模板里提前假设。
+
 ## 如何生效
 
 这些模板只需要提交到仓库默认分支即可生效，通常是 `main` 或 `master`。

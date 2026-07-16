@@ -214,6 +214,73 @@ This is a lightweight CI workflow that only checks whether the repository entryp
 
 After adopting this template in a concrete project, replace or extend it with real test, build, or release workflows.
 
+### ci.yml configuration rules
+
+Current workflow:
+
+```yaml
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+```
+
+Meaning:
+
+- `name`: Workflow name shown on the Actions page.
+- `on.pull_request`: Runs when a Pull Request is created or updated.
+- `on.push.branches`: Runs when changes are pushed to `main` or `master`.
+- `permissions.contents: read`: Grants read-only repository access, suitable for lightweight checks.
+
+Current job:
+
+```yaml
+jobs:
+  repository-check:
+    name: Repository check
+    runs-on: ubuntu-latest
+```
+
+Meaning:
+
+- `repository-check`: Internal job id. Prefer lowercase words with hyphens.
+- `name`: Job name shown in GitHub UI.
+- `runs-on`: Runner environment. Prefer `ubuntu-latest` for general checks.
+
+Current steps:
+
+```yaml
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
+
+  - name: Check repository entrypoint
+    shell: bash
+    run: |
+      test -f README.md
+```
+
+Meaning:
+
+- `actions/checkout@v4`: Checks out repository content so later steps can read files.
+- `shell: bash`: Runs the check command with bash.
+- `test -f README.md`: Checks whether the repository entrypoint exists.
+
+Extension rules:
+
+- Prefer adding steps before splitting into multiple workflows.
+- Workflow, job, and step names should describe intent.
+- Keep permissions minimal and add more only when required.
+- Product repositories can add test, build, and release steps.
+- Dependency installation and build commands should match the concrete technology stack, so they are not assumed in this generic template.
+
 ## How these files take effect
 
 These files take effect after they are committed to the repository default branch, usually `main` or `master`.
