@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+out/
+coverage/
+target/
+bin/
+obj/
+
+*.log
+*.lock
+
+.git/
+.github/
