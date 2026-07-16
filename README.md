@@ -93,7 +93,7 @@
 - `.github/dependabot.yml`: Dependabot 配置，当前只启用 GitHub Actions 依赖更新。
 - `.github/CONTRIBUTING.md`: GitHub 识别的贡献指南入口。
 - `.github/SECURITY.md`: GitHub 识别的安全策略入口。
-- `.github/README.md`: `.github` 目录说明入口，提供中英文切换。
+- `.github/GITHUB.md`: `.github` 目录说明入口，提供中英文切换。
 
 多语言说明：
 
@@ -106,7 +106,7 @@
 1. 保留需要的 GitHub 功能文件。
 2. 替换 `CODEOWNERS`、`ISSUE_TEMPLATE/config.yml` 中的 `OWNER/REPOSITORY` 占位符。
 3. 根据项目是否使用 Issues、PR、Actions、Dependabot 删除不需要的配置。
-4. 阅读 `.github/README.md` 了解每个文件的 GitHub 生效规则。
+4. 阅读 `.github/GITHUB.md` 了解每个文件的 GitHub 生效规则。
 
 ## docs 目录
 

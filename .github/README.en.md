@@ -18,7 +18,7 @@ This directory stores collaboration files that GitHub recognizes automatically. 
 │   └── feature_request.md
 ├── PULL_REQUEST_TEMPLATE/
 │   └── default.md
-├── README.md
+├── GITHUB.md
 ├── README.en.md
 ├── README.zh-CN.md
 ├── SECURITY.md

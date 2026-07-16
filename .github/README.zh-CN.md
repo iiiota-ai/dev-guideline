@@ -18,7 +18,7 @@ Languages: [中文](README.zh-CN.md) | [English](README.en.md)
 │   └── feature_request.md
 ├── PULL_REQUEST_TEMPLATE/
 │   └── default.md
-├── README.md
+├── GITHUB.md
 ├── README.en.md
 ├── README.zh-CN.md
 ├── SECURITY.md
